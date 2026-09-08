@@ -1,0 +1,16 @@
+# environments / secrets
+.env
+.vscode/
+
+# python artifacts
+__pycache__/
+**/__pycache__/
+*.pyc
+*.egg-info/
+flownav.egg-info
+
+# experiment artifacts
+wandb/
+data/
+animations/
+benchmark/statistics

@@ -1,0 +1,19 @@
+.env
+wandb/
+wandb/debug-internal.log
+flownav/dataset/
+flownav/barn_flow/
+__pycache__/
+**/__pycache__/
+flownav/flownav.egg-info/
+flownav.egg-info/
+animations/
+cross_attn_animations/
+.vscode/settings.json
+data/
+
+# model weights are never committed (see flownav/checkpoints/final/README.md)
+*.ckpt
+*.pth
+
+*.png

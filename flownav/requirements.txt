@@ -1,0 +1,19 @@
+lightning
+matplotlib
+numpy
+pandas
+python-dotenv
+rich
+scipy
+torch
+torchinfo
+tqdm
+wandb
+
+# Optional: PRIEST trajectory refinement (flownav.navigation.priest).
+# The ROS interface degrades gracefully if JAX is unavailable.
+jax
+jaxlib
+
+# Optional: optimal-transport plan sampling (flownav.models.optimal_transport)
+POT

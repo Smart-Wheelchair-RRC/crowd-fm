@@ -1,0 +1,11 @@
+<launch>
+  <arg name="rviz_config" default="$(find crowd_fm)/rviz/barn_local_nav.rviz" />
+
+  <!-- Spawn Jackal and Barn-->
+  <include file="$(find barn_simulation)/launch/jackal/jackal_mid360_barn.launch"/>
+
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(arg rviz_config)" output="screen"/>
+
+  <node name="subgoal_generator" pkg="crowd_fm" type="odom_to_baselink_goal_transform.py"/>
+
+</launch>

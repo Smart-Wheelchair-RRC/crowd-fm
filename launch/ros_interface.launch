@@ -1,0 +1,20 @@
+<launch>
+  <arg name="flow_model_path" default="$(find crowd_fm)/flownav/flownav/checkpoints/final/filtered_dynamic_7.ckpt"/>
+  <arg name="score_model_path" default="$(find crowd_fm)/flownav/flownav/checkpoints/final/scoring_best.ckpt"/>
+  <arg name="vel_topic" default="/mobile_base/commands/velocity"/>
+  <arg name="use_scoring_function" default="True"/>
+  <arg name="use_priest_refinement" default="True"/>
+  <arg name="use_cost_guidance" default="True"/>
+
+  <node name="ros_interface" pkg="crowd_fm" type="ros_interface.py">
+    <param name="flow_model_path" type="string" value="$(arg flow_model_path)" />
+    <param name="score_model_path" type="string" value="$(arg score_model_path)" />
+    <param name="vel_topic" type="string" value="$(arg vel_topic)" />
+    <param name="use_scoring_function" type="bool" value="$(arg use_scoring_function)" />
+    <param name="use_priest_refinement" type="bool" value="$(arg use_priest_refinement)" />
+    <param name="use_cost_guidance" type="bool" value="$(arg use_cost_guidance)" />
+    <!-- <param name="score_model_path" type="string" value="$(arg score_model_path)" /> -->
+    <!-- <param name="rate" type="double" value="20" /> -->
+  </node>
+
+</launch>

@@ -1,0 +1,66 @@
+<launch>
+  <arg name="with_global_plan" default="true"/>
+  <arg name="scene_file" default="$(find pedsim_simulator)/scenarios/freiburg/freiburg_25.xml"/>
+  <arg name="world_name" default="$(find pedsim_gazebo_plugin)/worlds/freiburg.world"/>
+  <arg name="gui" default="true" doc="Bring up the Gazebo graphical interface"/>
+  <!-- lobby: (1,1); square: (1,1); cumberland: (4,8); autolab: (1,8); freiburg: (3,17) -->
+  <arg name="pose_initial_x" default="5.5"/>
+  <arg name="pose_initial_y" default="14.5"/>
+  <arg name="map_file" default="$(find robot_gazebo)/maps/gazebo_freiburg/gazebo_freiburg.yaml"/>
+  <arg name="initial_pose_x" default="2.5"/>
+  <arg name="initial_pose_y" default="-2.5"/>
+  <arg name="initial_pose_a" default="0.0"/>
+  
+  <arg if="$(arg with_global_plan)" name="rviz_config" default="$(find crowd_fm)/rviz/pedsim_global_nav.rviz"/>
+  <arg unless="$(arg with_global_plan)" name="rviz_config" default="$(find crowd_fm)/rviz/pedsim_local_nav.rviz"/>
+
+  <!-- Pedsim Gazebo -->
+  <include file="$(find pedsim_simulator)/launch/robot.launch">
+    <arg name="scene_file" value="$(arg scene_file)"/>
+    <arg name="world_name" value="$(arg world_name)"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="pose_initial_x" value="$(arg pose_initial_x)"/>
+    <arg name="pose_initial_y" value="$(arg pose_initial_y)"/>
+  </include>
+
+  <!-- Laserscan to Pointcloud2 -->
+  <include file="$(find crowd_fm)/launch/laserscan_to_pcd.launch"/>
+
+  <!-- Launch Rviz -->
+  <node pkg="rviz" type="rviz" name="pedsim_nav_rviz" args="-d $(arg rviz_config)" />
+
+
+  <!-- Start all this nodes if testing with a global plan -->
+  <!-- AMCL -->
+  <include if="$(arg with_global_plan)" file="$(find robot_gazebo)/launch/amcl_demo_drl.launch">
+    <arg name="map_file" value="$(arg map_file)"/>
+    <arg name="initial_pose_x" value="$(arg initial_pose_x)"/>
+    <arg name="initial_pose_y" value="$(arg initial_pose_y)"/>
+    <arg name="initial_pose_a" value="$(arg initial_pose_a)"/>
+  </include>
+
+  <!-- Subgoal Publisher -->
+  <node if="$(arg with_global_plan)" name="pure_pursuit" pkg="crowd_fm" type="pure_pursuit.py" output="screen" required="true">
+    <remap from="path" to="move_base/NavfnROS/plan"/>
+    <param name="rate" type="double" value="20" />
+  </node>
+
+  <!-- Robot Pose Publisher -->
+  <node if="$(arg with_global_plan)" name="robot_pose_pub" pkg="crowd_fm" type="robot_pose_pub.py"/>
+
+  <!-- Pedestrian Publisher -->
+  <node if="$(arg with_global_plan)" name="track_ped_pub" pkg="crowd_fm" type="track_ped_pub.py" output="screen"/>
+
+  <!-- Goal visualization -->
+  <node if="$(arg with_global_plan)" name="goal_visualize" pkg="crowd_fm" type="goal_visualize.py" output="screen" />
+
+
+  <!-- Start these nodes if testing without a global plan -->
+  <!-- Goal Transform -->
+  <node unless="$(arg with_global_plan)" pkg="crowd_fm" type="odom_to_baselink_goal_transform.py" name="odom_to_baselink_goal_transform"/>
+
+  <!-- Pedestrian Transform -->
+  <node unless="$(arg with_global_plan)" pkg="crowd_fm" type="tf_transform_simulated_agents.py" name="tf_transform_simulated_agents" />
+
+
+</launch>
