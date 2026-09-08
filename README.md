@@ -46,7 +46,7 @@ This repo merges the former `flownav` and `flownav_pkg` repositories.
 ## 1. Prerequisites
 
 - ROS1 (Melodic/Noetic) with a catkin workspace
-- [pedsim_ros_with_gazebo](https://github.com/srl-freiburg/pedsim_ros_with_gazebo)
+- [pedsim_ros_with_gazebo](https://github.com/Smart-Wheelchair-RRC/pedsim_ros_with_gazebo)
   (`pedsim_simulator`, `pedsim_gazebo_plugin`, `robot_gazebo`) for crowd
   navigation simulation
 - A conda env with a C compiler available for `torch.compile()`
