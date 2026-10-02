@@ -6,7 +6,7 @@ Conditional Flow Matching Trajectories for Crowd Navigation"
 **IEEE ICRA 2026**. This repository contains the Crowd-FM code for training
 and testing the conditional flow-matching (CFM) policy and the learned
 trajectory scoring function in its pedsim/Gazebo human-robot interaction
-simulator. Please note that this open source version directly uses accurate
+simulator. Please note that this open-source version directly uses accurate
 pedestrian states from the simulator (via pedsim ground-truth tracks) instead
 of a detection-and-tracking pipeline, as in the paper.
 
@@ -162,13 +162,15 @@ layout differs. Results are written to `benchmark/statistics/`.
 If you find this work useful, please cite:
 
 ```bibtex
-@misc{singha2026crowdfmlearnedoptimalselection,
-      title={Crowd-FM: Learned Optimal Selection of Conditional Flow Matching-generated Trajectories for Crowd Navigation},
-      author={Antareep Singha and Laksh Nanwani and Mathai Mathew P. and Samkit Jain and Phani Teja Singamaneni and Arun Kumar Singh and K. Madhava Krishna},
-      year={2026},
-      eprint={2602.06698},
-      archivePrefix={arXiv},
-      primaryClass={cs.RO},
-      url={https://arxiv.org/abs/2602.06698},
+@INPROCEEDINGS{11696381,
+  author={Singha, Antareep and Nanwani, Laksh and Mathai, Mathew P. and Jain, Samkit and Singamaneni, Phani Teja and Singh, Arun Kumar and Krishna, K. Madhava},
+  booktitle={2026 IEEE International Conference on Robotics and Automation (ICRA)}, 
+  title={Crowd-FM: Learned Optimal Selection of Conditional Flow Matching-generated Trajectories for Crowd Navigation}, 
+  year={2026},
+  volume={},
+  number={},
+  pages={6573-6580},
+  keywords={Modeling;Trajectory;Color;Fluid flow;Timing;Frequency modulation;Learning (artificial intelligence);Navigation;Costing;Costs},
+  doi={10.1109/ICRA57385.2026.11696381}
 }
 ```
