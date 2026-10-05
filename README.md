@@ -159,7 +159,7 @@ layout differs. Results are written to `benchmark/statistics/`.
 
 ## Citation
 
-If you find this work useful, please cite:
+If you find this work useful, please cite us:
 
 ```bibtex
 @INPROCEEDINGS{11696381,
